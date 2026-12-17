@@ -1,0 +1,112 @@
+OBSERVATIONS — Saturn–Neptune hard aspects and oil-price turbulence
+==================================================================
+Run: 2026-12-16. Governed by HYPOTHESIS.txt (v1, locked and pushed in
+98be2aa before any data or script), as amended by HYPOTHESIS_v2.txt.
+v2 was written before the run. It covers the data mirrors and pins down
+the exploratory definitions. It is committed together with these results,
+so git cannot prove it came before the run. It changes nothing in the
+primary test.
+
+VERDICT: NULL. The primary test fails (D > 0, but p = 0.250, well above
+the 0.05 threshold). The independent-era secondary test points the wrong
+way (p = 0.576). No exploratory comparison is below 0.05.
+
+1. PRIMARY — real WTI, monthly |Δln|, 1946-02 to 2024-12
+--------------------------------------------------------
+n = 947 months. 153 are hard-aspect months (8° orb); the base rate in the
+lock was 153.
+- mean |Δln| in hard-aspect months:  0.04462
+- mean |Δln| in other months:        0.03991
+- D = +0.00471, about a 12% relative increase
+- null (circular shift, 10-year minimum, all 708 offsets): mean +0.00022,
+  sd 0.00696
+- p = 0.2496, so the test FAILS
+
+Per-episode mean |Δln| (primary_episodes.csv):
+- 1950s–1970s episodes: 0.001–0.007. This is the era when the Texas
+  Railroad Commission and posted prices held WTI almost flat.
+- After 1979: 0.045–0.21. The largest is Aug–Oct 1990, the Kuwait
+  invasion, inside the 1989 conjunction orb.
+The small positive D comes from the high-volatility era after 1979. The
+circular shift keeps that regime structure, which is why D is not unusual
+under the null.
+
+2. SECONDARY — annual real crude price, 1862–1945 (independent era)
+-------------------------------------------------------------------
+n = 84 years; 14 are hard-aspect years, matching the lock.
+- D = -0.00486 (null mean -0.00107, sd 0.0448)
+- p = 0.576, the wrong direction
+Hard-aspect years include:
+- 1863: +0.89, the largest move in the era (Civil War, early Pennsylvania
+  boom)
+- 1873: -0.69
+- most of the others are quiet: 1909 at -0.03, 1944 at -0.01
+There is no replication.
+
+3. EXPLORATORY — 8 comparisons, about 0.4 chance hits expected
+--------------------------------------------------------------
+E1  conjunction months:      D=+0.00287  p=0.357  (38 months)
+E2  square months:           D=+0.01286  p=0.145  (76 months)
+E3  opposition months:       D=-0.01067  p=0.670  (39 months)
+E4  orb 5°:                  D=+0.00419  p=0.282
+    orb 10°:                 D=+0.00086  p=0.473  (counted once)
+E5  share of falls:          D=-0.106    p=0.062, two-sided.
+    Hard-aspect months had fewer price falls, i.e. more rises. This is
+    not significant and the hypothesis made no prediction about it.
+    Weak lead at best; it would need replication before carrying any
+    weight.
+E6  1–24 months after exact: D=+0.00120  p=0.436
+E7  Brent daily, 1987–2024:  D=+0.00184  p=0.192
+    (8,655 days; 1,532 hard-aspect days; 365-day minimum shift)
+E8  world production:        D=-0.00570  p=0.756
+    (59 years; 9 hard-aspect years)
+
+The 1973–74 embargo shock falls just outside the 1971–72 opposition orb.
+The 2008 spike and crash coincide with only a single in-orb month
+(May 2008). The 2014–16 collapse does sit inside the square orb, but that
+is one episode, and the null already accounts for one episode lining up.
+
+4. CHECKS
+---------
+- Ephemeris: exact first passes match the lock §6, for example
+  conjunctions on 1952-11-21 and 1989-03-03 and the opposition on
+  2006-08-31. The 2026-02-20 conjunction comes out at 0°42' Aries. The
+  2025–27 orb window is excluded: the data ends in 2024-12.
+- Base rates: 153 months, 14 years and 38 conjunction months, all equal
+  to the locked counts.
+- Permutation: the FFT shift statistics equal np.roll(y, k) computed
+  directly at k = 120, 300 and 700. Shift 0 equals the directly computed
+  D, +0.00471.
+- Data: there are no missing real-price months from 1946 to 2024.
+  CPIAUCNS covers the whole span.
+
+5. CAVEATS
+----------
+- The effective sample is about 8 aspect episodes after 1946 and about
+  10 from 1861 to 1945, not 947 months. The power to detect a modest
+  effect is low. Even so, the observed D sits well inside the null.
+- WTI before 1973 was administered, so volatility then says little about
+  "oil structures". A test restricted to after 1973 was not locked and is
+  not reported as a test.
+- Real prices before 1913 use historical CPI estimates. Log changes are
+  dominated by nominal moves, so this matters little.
+- Prior exposure to the modern oil history was disclosed in the lock.
+- The Aries-specific part of the owner's claim (a conjunction at 0°
+  Aries) is untestable here.
+
+6. RUNNING TALLY OF LOCKED TESTS
+--------------------------------
+This project:      1 locked primary, 0 passed (this test, p = 0.250)
+barbault-war-test: 10 locked primaries, 0 passed
+Combined:          11 locked primaries, 0 passed
+
+FILES
+-----
+saturn_neptune_oil_test.py       the test
+results.csv                      every test row
+run_output.txt                   console output
+monthly_wti_mask.csv             primary data and mask
+primary_null_distribution.csv    708 shifted D values
+primary_episodes.csv             per-episode volatility
+annual_1861_1945_mask.csv        secondary data and mask
+Data is in data-sets/: fred/, owid/, minneapolis-fed/

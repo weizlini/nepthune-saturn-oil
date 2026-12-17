@@ -1,0 +1,57 @@
+HYPOTHESIS v2 — changes to the locked plan, written BEFORE any test run
+=====================================================================
+Date: 2026-12-16. HYPOTHESIS.txt (v1, commit 98be2aa) is unchanged and
+still governs everything not listed here. The primary test, its pass rule,
+the 8° orb, the dates and the exploratory count (8) are all unchanged.
+
+Status of the data when this was written: the files below were downloaded
+and only their headers, units and row counts were inspected. No aspect
+mask had been applied to any outcome series, and no test script existed.
+
+CHANGE 1 — where the secondary data comes from
+----------------------------------------------
+v1 said: the Energy Institute (EI) Statistical Review workbook, using its
+constant-dollar column.
+Why it changed: energyinst.org serves an HTML bot challenge to scripted
+downloads, so the workbook could not be fetched.
+Now:
+- Price: the same EI series ("crude oil prices since 1861", in current
+  US$) as republished by Our World in Data. The file is
+  data-sets/owid/crude-oil-prices.csv. Its metadata cites "Energy
+  Institute ... Statistical Review of World Energy (2026)". The unit is
+  US$ per cubic metre, which has no effect on log changes.
+- Deflator: the Minneapolis Fed annual US CPI, 1800 onward, in
+  data-sets/minneapolis-fed/cpi_annual_1800.csv. This is BLS data from
+  1913 and historical estimates before that.
+- Real price = nominal price / CPI.
+
+CHANGE 2 — where the E7 and E8 data come from
+---------------------------------------------
+E7: daily Brent comes from FRED series DCOILBRENTEU, which is EIA's
+    RBRTE. It is the same series v1 named, from a different mirror.
+E8: world oil production in TWh comes from Our World in Data
+    (data-sets/owid/oil-production-by-country.csv, Entity = World),
+    sourced from EI. The years 1965–2024 are unchanged.
+
+CHANGE 3 — exploratory definitions that v1 left vague (fixed now, before
+any run)
+------------------------------------------------------------------------
+E4: the hard-aspect mask is recomputed at orbs of 5° and 10°. Both p
+    values are reported. The smaller one counts as one comparison.
+E5: the statistic is the share of price falls (signed log change < 0) in
+    hard-aspect months minus the share in other months. It uses the same
+    circular-shift null as the primary. The test is two-sided, with
+    p = 2 × min(upper, lower).
+E6: the window is months 1 to 24 after the first exact pass of each hard
+    aspect in 1946–2024. The 8 first passes are listed in v1 §6. The
+    statistic is mean r inside the window minus mean r outside it, under
+    the same null.
+E7: daily r = |Δln Brent| on trading days, 1987-05-20 to 2024-12-31. A
+    day counts as a hard-aspect day if s is within 8° of 0, 90 or 180.
+    The minimum shift is 365 trading days.
+E8: the outcome is |Δln world production| per year. Hard-aspect years
+    follow the same at-least-half-the-days rule as the secondary test. The
+    minimum shift is 10 years.
+
+All the circular-shift tests run through every allowed offset, from
+min_shift to N - min_shift, rather than random draws.
