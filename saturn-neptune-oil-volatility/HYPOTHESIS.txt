@@ -1,0 +1,133 @@
+HYPOTHESIS — Saturn–Neptune hard aspects and the oil price
+=========================================================
+Status: LOCKED 2026-12-16. Committed alone, merged and pushed to main
+before any test script exists or any price data is downloaded.
+
+1. SOURCE OF THE CLAIM
+----------------------
+This is the project owner's own hypothesis, formed in 2026. It does not
+come from the astrological literature.
+
+Reasoning as stated by the owner: Neptune and Saturn entered the first
+degree of Aries together. Their conjunction was exact on 2026-02-20 at
+0°42' Aries (Moshier, 12:00 UT). The Iran war that followed was read as a
+sign that the structures around oil were dissolving, including the
+region's military bases. Neptune rules petroleum. Saturn rules the
+structures around petroleum, including the money systems. The owner
+therefore asks whether Saturn–Neptune contacts go with disruption of the
+petroleum order.
+
+Operational claim tested here: oil-price turbulence is higher when Saturn
+and Neptune are in a hard aspect (conjunction, square or opposition) than
+at other times.
+
+The 2025–2027 conjunction motivated the hypothesis, so it is excluded from
+every test. Its 8° orb runs from 2025-03-03 to 2027-02-01, so all series
+end in 2024-12.
+
+The Aries-specific part of the claim (a conjunction at 0° Aries) cannot be
+tested: it has no historical repeat within the price record.
+
+2. DEFINITIONS
+--------------
+Ephemeris: pyswisseph with the Moshier ephemeris (FLG_MOSEPH), geocentric
+tropical longitudes, daily at 12:00 UT.
+
+Separation: s = angular distance between Saturn and Neptune, 0–180°.
+
+Hard-aspect day: |s - 0| < 8°, |s - 90| < 8° or |s - 180| < 8°.
+
+Hard-aspect month: the month's mean daily separation falls within 8° of
+0, 90 or 180.
+
+Price series (primary):
+- nominal WTI spot price, monthly: FRED series WTISPLC, 1946-01 to 2024-12
+- deflated by US CPI (FRED series CPIAUCNS) to real terms
+
+Outcome: r_t = |ln(P_t / P_{t-1})|, the absolute monthly log change in the
+real price.
+
+3. PRIMARY TEST
+---------------
+Statistic: D = mean(r_t over hard-aspect months) - mean(r_t over all
+other months), 1946-02 to 2024-12.
+
+Null: circular-shift permutation. Shift the r series against the
+astrological mask by every offset k from 120 to N-120 months (minimum
+shift of 10 years). This keeps the series' autocorrelation and its
+volatility regimes. p = share of shifts with D_shift >= D_observed.
+
+PASS rule: D > 0 AND p < 0.05. This is the project's first locked
+primary, so k = 1. The family-wise threshold for this project will be
+restated as 0.05/k in the observations of each later test.
+
+4. SECONDARY TEST (an independent era)
+--------------------------------------
+Data: annual crude oil price in real terms, 1861–1945, from the Energy
+Institute Statistical Review of World Energy ("crude oil prices since
+1861" table, in money of the day and in constant dollars). This era has
+no overlap with the primary data.
+
+Hard-aspect year: at least half of the year's days are hard-aspect days.
+
+Outcome: |Δln| of the annual real price.
+
+Statistic and null: as in the primary, with a minimum shift of 10 years.
+Report D and p. One-sided, alpha 0.05. This is a replication and not part
+of the pass rule.
+
+5. EXPLORATORY (8 comparisons; about 0.4 nominal hits expected by chance
+at 0.05)
+-----------------------------------------------------------------------
+E1  Conjunction months only, versus all others (primary data)
+E2  Square months only, versus all others
+E3  Opposition months only, versus all others
+E4  Orbs of 5° and 10°, instead of 8° (counted as one comparison: the
+    smaller p reported, flagged as chosen after the fact)
+E5  Signed returns: are hard-aspect months more often price falls?
+E6  Lag: months 1–24 after each exact hard aspect, versus other months
+E7  Daily Brent volatility, 1987–2024 (EIA RBRTE), with a 365-day
+    minimum shift
+E8  World crude production: |annual growth| in hard-aspect years,
+    1965–2024 (Energy Institute)
+
+6. BASE RATES (ephemeris only, no outcome data used)
+----------------------------------------------------
+Hard-aspect months, 1946-01 to 2024-12 (948 months):
+    orb 5°:  98 months (10.3%)
+    orb 8°: 153 months (16.1%), of which 38 are conjunction months
+    orb 10°: 194 months (20.5%)
+Hard-aspect years (8° orb, at least half the year), 1861–1945: 14 of 85.
+These are 1863, 1872, 1873, 1881, 1882, 1890, 1899, 1900, 1909, 1917,
+1918, 1926, 1936 and 1944.
+
+Exact hard aspects, 1946–2024 (first pass of each):
+    conjunctions:  1952-11-21, 1989-03-03
+    squares:       1962-06-04, 1979-09-14, 1998-06-25, 2015-11-26
+    oppositions:   1971-06-25, 2006-08-31
+
+The effective sample is the number of aspect episodes, about 8 in the
+primary era and 10 in the secondary era, not the 948 months.
+
+7. PRIOR EXPOSURE (disclosure)
+------------------------------
+The owner and the analyst (Claude) both know the broad modern oil-price
+history before this lock. This includes:
+- the 1973–74 and 1979–80 shocks
+- the 1986 collapse
+- the 1990 Gulf War spike
+- the 1998 low
+- the 2008 spike and crash
+- the 2014–16 collapse
+- the 2020 crash
+
+Several of these fall near the aspect dates listed above, for example:
+- 1979–80 near the 1979–80 square
+- 1998 near the 1998–99 square
+- 2014–16 near the 2015–16 square
+- 2008 near the 2006–07 opposition
+
+So the primary era is not blind. That is why the 1861–1945 secondary test
+is included: neither party knows its annual price path in any detail. No
+price data has been downloaded or looked at for this project before this
+lock.
